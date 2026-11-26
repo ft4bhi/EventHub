@@ -1,0 +1,102 @@
+/* Default Dark Theme */
+:root {
+    --bg-color: #111827;
+    --text-color: #ffffff;
+    --link-color: #d1d5db;
+    --hover-color: #60a5fa;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --button-bg: #374151;
+    --button-text: #ffffff;
+}
+
+/* Light Theme */
+.light-mode {
+    --bg-color: #ffffff;
+    --text-color: #111827;
+    --link-color: #374151;
+    --hover-color: #2563eb;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+    --button-bg: #2563eb;
+    --button-text: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: var(--bg-color);
+    box-shadow: 0 2px 10px var(--shadow-color);
+    transition: background-color 0.3s;
+}
+
+.logo {
+    font-size: 26px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.logo span {
+    color: var(--text-color);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--link-color);
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--hover-color);
+    font-weight: bold;
+}
+
+#themeToggle {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#themeToggle:hover {
+    opacity: 0.85;
+}
+
+/* Responsive navbar */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
