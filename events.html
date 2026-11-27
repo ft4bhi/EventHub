@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | EventHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/event.css">
+    <script src="js/events.js" defer></script>
+</head>
+<body>
+    <header>
+    <nav class="navbar">
+
+        <!-- Logo -->
+        <div class="logo">
+            Event<span>Hub</span>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links">
+            <li><a href="index.html" >Home</a></li>
+            <li><a href="events.html" class="active">Events</a></li>
+            <li><a href="registrations.html">Register</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <!-- <button id="themeToggle">🌙 Dark</button> -->
+    </nav>
+</header>
+<main class="event-page">
+    <section class="events-header">
+            <p class="hero-subtitle">DISCOVER • EXPLORE • PARTICIPATE</p>
+
+            <h1>Explore <span>Events</span></h1>
+
+            <p>
+                Discover exciting workshops, competitions,
+                seminars and cultural events.
+            </p>
+        </section>
+    <section class="event-controls">
+        <input 
+        type="text"
+        id="searchInput"
+        placeholder="search event...."
+        >
+
+        <select id="categoryFilter">
+            <option value="all">All Categorys</option>
+            <option value="Technology">Techonlogy</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Competition">Competition</option>
+        </select>
+    </section>
+
+    <section class="event-grid" id="eventContainer">
+        <!-- JavaScript will display events here -->
+    </section>
+
+    <p id="noEvents" class="no-events" hidden>
+        No events found
+    </p>
+
+</main>
+
+<footer id="contact" class="footer">
+    <p>© 2026 EventHub. All rights reserved.</p>
+</footer>
+</body>
+</html>
