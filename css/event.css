@@ -34,22 +34,22 @@
     padding: 60px 8%;
 }
 
-.event-header {
+.events-header {
     text-align: center;
     margin-bottom: 40px;
 }
 
-.event-header h1 {
+.events-header h1 {
     font-size: 42px;
     margin: 15px 0;
     color: var(--text-color);
 }
 
-.event-header h1 span {
+.evenst-header h1 span {
     color: var(--hover-color);
 }
 
-.event-header p {
+.events-header p {
     color: var(--link-color);
     line-height: 1.6;
 }

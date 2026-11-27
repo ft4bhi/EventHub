@@ -2,122 +2,135 @@
 // ==============================
 // DARK / LIGHT THEME
 // ==============================
+
 const themeToggle = document.getElementById("themeToggle");
 
-// Load saved theme (Dark by default)
 let savedTheme = localStorage.getItem("theme") || "dark";
 
-// Apply saved theme
 document.body.classList.toggle("light-mode", savedTheme === "light");
 
-function updateButton() {
-    if (savedTheme === "dark") {
-        themeToggle.textContent = "☀️ Light";
-    } else {
-        themeToggle.textContent = "🌙 Dark";
-    }
+// Only attach the event if the button exists
+if (themeToggle) {
+    themeToggle.textContent =
+        savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+
+    themeToggle.addEventListener("click", () => {
+        savedTheme = savedTheme === "dark" ? "light" : "dark";
+
+        localStorage.setItem("theme", savedTheme);
+
+        document.body.classList.toggle(
+            "light-mode",
+            savedTheme === "light"
+        );
+
+        themeToggle.textContent =
+            savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+    });
 }
 
-updateButton();
-
-// Toggle theme
-themeToggle.addEventListener("click", () => {
-
-    if (savedTheme === "dark") {
-        savedTheme = "light";
-    } else {
-        savedTheme = "dark";
-    }
-
-    localStorage.setItem("theme", savedTheme);
-
-    document.body.classList.toggle("light-mode", savedTheme === "light");
-
-    updateButton();
-});
 
 // ==============================
 // EVENT DATA
 // ==============================
 
-const event = [
+const events = [
     {
         id: 1,
         name: "Web Development Workshop",
-        category: "Workshop",
+        category: "Technical Workshop",
         date: "2026-12-10",
         location: "Main Auditorium",
+        fee: 100,
         description: "Learn HTML, CSS and JavaScript by building a website."
     },
     {
         id: 2,
         name: "Hackathon 2026",
-        category: "Technology",
+        category: "Coding Competition",
         date: "2026-12-15",
         location: "Computer Lab",
+        fee: 200,
         description: "Build innovative solutions and compete with developers."
     },
     {
         id: 3,
         name: "Coding Competition",
-        category: "Competition",
+        category: "Coding Competition",
         date: "2026-12-18",
         location: "IT Department",
+        fee: 50,
         description: "Test your programming and problem-solving skills."
     },
     {
         id: 4,
         name: "Music Festival",
-        category: "Cultural",
+        category: "Cultural Event",
         date: "2026-12-20",
         location: "College Ground",
+        fee: 150,
         description: "Enjoy music, performances and entertainment."
     },
     {
         id: 5,
         name: "AI and Machine Learning Seminar",
-        category: "Technology",
+        category: "Seminar",
         date: "2026-12-22",
         location: "Seminar Hall",
+        fee: 0,
         description: "Explore artificial intelligence and machine learning."
     },
     {
         id: 6,
         name: "Photography Workshop",
-        category: "Workshop",
+        category: "Technical Workshop",
         date: "2026-12-25",
         location: "Arts Block",
+        fee: 100,
         description: "Learn photography techniques and creative editing."
+    },
+    {
+        id: 7,
+        name: "Career Guidance Session",
+        category: "Career Development",
+        date: "2026-12-28",
+        location: "Conference Hall",
+        fee: 0,
+        description: "Learn about career opportunities and interview preparation."
     }
 ];
+
 
 // ==============================
 // DISPLAY EVENTS
 // ==============================
 
 const eventContainer = document.getElementById("eventContainer");
+const noEvents = document.getElementById("noEvents");
 
-displayEvents = (eventList) => {
-    if(!eventContainer) return;
+function displayEvents(eventList) {
 
-    eventContainer.innerHTML="";
+    // The homepage does not have an event container
+    if (!eventContainer) return;
 
-    const noEvent = document.getElementById("noEvents");
+    eventContainer.innerHTML = "";
 
     if (eventList.length === 0) {
-        noEvent.hidden = false;
+        if (noEvents) noEvents.hidden = false;
         return;
     }
 
-    noEvent.hidden = true;
+    if (noEvents) noEvents.hidden = true;
 
     eventList.forEach((event) => {
+
         const eventCard = document.createElement("div");
+
         eventCard.classList.add("event-card");
 
         eventCard.innerHTML = `
             <span class="event-category">
-            ${event.category}
+                ${event.category}
             </span>
 
             <h2>${event.name}</h2>
@@ -128,62 +141,101 @@ displayEvents = (eventList) => {
 
             <p>📍 ${event.location}</p>
 
+            <p>💰 ${
+                event.fee === 0 ? "Free" : "₹" + event.fee
+            }</p>
+
+            <button onclick="viewEvent(${event.id})">
+                View Details
+            </button>
+
             <button onclick="registerEvent(${event.id})">
                 Register Now
             </button>
         `;
+
         eventContainer.appendChild(eventCard);
-        
     });
 }
 
+
 // ==============================
-// SEARCH EVENTS
+// VIEW EVENT DETAILS
+// ==============================
+
+function viewEvent(eventId) {
+
+    const selectedEvent = events.find(
+        (event) => event.id === eventId
+    );
+
+    if (!selectedEvent) return;
+
+    alert(
+        "Event: " + selectedEvent.name +
+        "\nCategory: " + selectedEvent.category +
+        "\nDate: " + selectedEvent.date +
+        "\nVenue: " + selectedEvent.location +
+        "\nFee: " + (selectedEvent.fee === 0
+            ? "Free"
+            : "₹" + selectedEvent.fee) +
+        "\nDescription: " + selectedEvent.description
+    );
+}
+
+
+// ==============================
+// SEARCH AND CATEGORY FILTER
 // ==============================
 
 const searchInput = document.getElementById("searchInput");
-
-if (searchInput){
-    searchInput.addEventListener("input",filterEvents);
-}
-
-// ==============================
-// FILTER BY CATEGORY
-// ==============================
-
 const categoryFilter = document.getElementById("categoryFilter");
 
-if(categoryFilter){
-    categoryFilter.addEventListener("change",filterEvents);
-}
+function filterEvents() {
 
-// ==============================
-// SEARCH + CATEGORY FILTER
-// ==============================
+    if (!searchInput || !categoryFilter) return;
 
-const filterEvents = () =>{
-    const searchText = searchInput.value.toLowerCase();
+    const searchText = searchInput.value.toLowerCase().trim();
 
     const selectedCategory = categoryFilter.value;
 
     const filteredEvents = events.filter((event) => {
-        const matchesSearch = event.name.toLowerCase().includes(searchText);
 
-        const matchesCategory = selectedCategory === "all" || event.category === selectedCategory;
+        const matchesSearch = event.name
+            .toLowerCase()
+            .includes(searchText);
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            event.category === selectedCategory;
 
         return matchesSearch && matchesCategory;
     });
+
     displayEvents(filteredEvents);
 }
+
+if (searchInput) {
+    searchInput.addEventListener("input", filterEvents);
+}
+
+if (categoryFilter) {
+    categoryFilter.addEventListener("change", filterEvents);
+}
+
 
 // ==============================
 // REGISTER EVENT
 // ==============================
 
-function registerEvent(eventId){
-    localStorage.setItem("selectedEvent",eventId);
+function registerEvent(eventId) {
+
+    localStorage.setItem("selectedEvent", eventId);
+
     window.location.href = "registrations.html";
 }
+
+
 // ==============================
 // INITIAL DISPLAY
 // ==============================
